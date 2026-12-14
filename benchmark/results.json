@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "prompt": {
+    "id": "rainy-konbini-v1",
+    "file": "benchmark/prompt.txt",
+    "sha256": "f1a96010d29c58669c927db22e7b00a779c0d79c27802f17dadbf8d47d710d01"
+  },
+  "timing": "wall_time",
+  "runs": [
+    {
+      "id": "r001",
+      "model": "gpt-6.3-astra",
+      "effort": "persistent",
+      "runner": "Codex",
+      "date": "2026-12-14",
+      "duration_ms": 3532738,
+      "scene": "index.html",
+      "preview": "preview.png",
+      "sha256": "5f714004de074666dcbf2a9d2a9e0d603f400fb92e77cf7a087177778a1a35f9",
+      "preview_sha256": "ec60b811886df79fd53f264353c26c325374bf18e9e5ba7e6a1c10a1cf63081e"
+    }
+  ]
+}

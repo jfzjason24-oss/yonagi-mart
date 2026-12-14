@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1121">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="同一段中文提示词下，不同模型和推理档位制作的三维雨夜便利店。可查看生成耗时、复制原文，并排体验原作。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>雨夜便利店 · 模型对比</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="compare.css">
+  <script type="module" src="compare.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1.5 1.5 0 0 0-1.5-1.5H4.5A1.5 1.5 0 0 0 3 4v11a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
+    <symbol id="two" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="8" height="16" rx="1.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17M15 3l5 5-5 5m6 3H4m5-5-5 5 5 5"/></symbol>
+    <symbol id="chain" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-2 2.4-2.4a4.3 4.3 0 0 1 6.1 6.1L17 13m-4 4-2.4 2.4a4.3 4.3 0 0 1-6.1-6.1L7 11"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></symbol>
+  </svg>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="./"><img width="34" height="34" src="mark.svg" alt=""><strong lang="ja">夜凪マート</strong></a>
+      <nav aria-label="页面导航">
+        <a href="#records" hidden id="recordsLink">测试记录</a>
+        <a href="#prompt">提示词</a>
+        <a href="https://github.com/jfzjason24-oss/yonagi-mart" rel="noreferrer" target="_blank">GitHub <svg class="ico"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <div>
+        <h1>雨夜便利店<span>模型对比</span></h1>
+        <p class="intro">用同一段提示词，对比不同模型与推理档位的三维作品。</p>
+      </div>
+      <div class="actions" id="mode" hidden>
+        <button id="single" type="button" aria-pressed="true"><svg class="ico"><use href="#box"/></svg>单个</button>
+        <button id="pair" type="button" aria-pressed="false"><svg class="ico"><use href="#two"/></svg>并排</button>
+      </div>
+    </div>
+    <div id="loading" role="status">正在读取测试记录…</div>
+    <noscript><a href="../">打开首版三维场景</a> · <a href="../benchmark/prompt.txt">阅读原始提示词</a>。对比页需要启用 JavaScript。</noscript>
+    <section id="showcase" hidden aria-label="作品与测试数据">
+      <div class="pairbar" id="pairbar" hidden>
+        <span id="delta"></span>
+        <div class="pairtools">
+          <button type="button" id="swapButton"><svg class="ico"><use href="#swap"/></svg>交换位置</button>
+          <button type="button" id="liveButton" aria-pressed="false"><svg class="ico"><use href="#play"/></svg><span>同时运行</span></button>
+          <button type="button" id="shareButton"><svg class="ico"><use href="#chain"/></svg><span>复制链接</span></button>
+        </div>
+      </div>
+      <div id="displays"></div>
+      <p class="note"><svg class="ico"><use href="#time"/></svg><span>总耗时涵盖原始任务中的制作、调试与验收，后续发布与整理另计。<span id="oneOnly">目前仅有一条实测记录。</span></span></p>
+    </section>
+    <section id="records" class="block" hidden aria-labelledby="recordTitle">
+      <div class="sectiontop">
+        <h2 id="recordTitle">测试记录 <small id="count"></small></h2>
+        <div class="filters">
+          <select id="modelFilter" aria-label="按模型筛选"><option value="">全部模型</option></select>
+          <select id="effortFilter" aria-label="按推理档位筛选"><option value="">全部档位</option></select>
+          <select id="order" aria-label="排序"><option value="id">按编号</option><option value="fast">耗时从短到长</option><option value="date">日期从新到旧</option></select>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>编号</th><th>模型</th><th>推理档位</th><th>环境</th><th>总耗时</th><th>日期</th><th>选择</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p hidden id="empty">没有符合条件的记录。<button type="button" id="clearFilters">清除筛选</button></p>
+    </section>
+    <section id="prompt" class="block" hidden aria-labelledby="promptTitle">
+      <div class="sectiontop">
+        <h2 id="promptTitle">原始提示词 <small id="chars"></small></h2>
+        <div class="tools">
+          <a href="../benchmark/prompt.txt" download="rainy-konbini-v1.txt" aria-label="下载提示词原文" title="下载提示词原文"><svg class="ico"><use href="#save"/></svg><span>下载 TXT</span></a>
+          <button type="button" id="copyPrompt"><svg class="ico"><use href="#copy"/></svg><span>复制原文</span></button>
+        </div>
+      </div>
+      <div class="text" id="passage"></div>
+      <button type="button" aria-controls="passage" aria-expanded="false" id="expand">展开完整提示词<svg class="ico"><use href="#down"/></svg></button>
+      <div class="checksum" id="checksum" hidden></div>
+    </section>
+    <footer>
+      <a href="../benchmark/results.json">测试数据 <span>JSON</span></a>
+      <a href="https://github.com/jfzjason24-oss/yonagi-mart/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">如何追加测试 <svg class="ico"><use href="#out"/></svg></a>
+    </footer>
+  </main>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <template id="card">
+    <article class="run">
+      <div class="picker" hidden><b></b><select></select></div>
+      <div class="media">
+        <a class="art" target="_blank" rel="noreferrer"><img alt=""></a>
+      </div>
+      <div class="facts">
+        <div class="identity"><span class="serial"></span><time></time></div>
+        <h2 class="model"></h2>
+        <code class="raw"></code>
+        <dl class="stats">
+          <div><dt>推理档位</dt><dd class="effort"></dd></div>
+          <div><dt>运行环境</dt><dd class="runner"></dd></div>
+          <div><dt>总耗时</dt><dd class="duration"></dd></div>
+        </dl>
+        <div class="openlinks">
+          <a class="enter" target="_blank" rel="noreferrer"><svg class="ico"><use href="#box"/></svg>打开交互场景<svg class="ico external"><use href="#out"/></svg></a>
+          <a class="download" title="下载独立 HTML" aria-label="下载独立 HTML"><svg class="ico"><use href="#save"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
