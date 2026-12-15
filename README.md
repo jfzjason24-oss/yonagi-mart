@@ -2,7 +2,7 @@
 
 用同一份中文提示词，比较不同模型和推理档位制作的三维便利店街角。可以打开每次生成的原作，自由旋转、缩放，走近看橱窗里的细节。
 
-**[打开模型对比页](https://jfzjason24-oss.github.io/yonagi-mart/compare/)**　·　[进入首版场景](https://jfzjason24-oss.github.io/yonagi-mart/)　·　[提示词原文](benchmark/prompt.txt)　·　[追加一次测试](CONTRIBUTING.md)
+**[打开模型对比页](https://jfzjason24-oss.github.io/yonagi-mart/compare/)**　·　[进入首版场景](https://jfzjason24-oss.github.io/yonagi-mart/)　·　[提示词原文](benchmark/prompt.txt)　·　[追加一次测试](CONTRIBUTING.md)　·　[Agent 接手指南](AGENTS.md)
 
 [![夜凪マート首版实机画面，雨中开着灯的便利店，门旁停着一辆自行车](preview.png)](https://jfzjason24-oss.github.io/yonagi-mart/)
 
@@ -24,6 +24,16 @@
 
 统一提示词版本 `rainy-konbini-v1`，SHA-256 为 `f1a96010d29c58669c927db22e7b00a779c0d79c27802f17dadbf8d47d710d01`。
 <!-- GENERATED:END -->
+
+## 让另一个 Agent 接手
+
+**独立创作**　给待测 Agent 开一个空白会话，只粘贴[提示词原文](https://raw.githubusercontent.com/jfzjason24-oss/yonagi-mart/main/benchmark/prompt.txt)。等作品完成后再交接，避免预览图和已有实现影响结果。
+
+**收录成品**　把成品目录和下面这段话交给有仓库访问权限的 Agent。将方括号中的内容换成实际位置。
+
+> 请接手 https://github.com/jfzjason24-oss/yonagi-mart ，先读根目录的 AGENTS.md。按“收录已有成品”处理 [成品目录]。核对实际测试记录，缺失信息不要猜。完成本地校验后报告编号与变更，暂不推送。
+
+需要直接上线时，把最后一句换成“校验通过后，使用 GitHub 隐私邮箱提交并推送，验证线上场景并返回链接”。[空白记录模板](benchmark/run.example.json) · [详细步骤](CONTRIBUTING.md)
 
 ## 怎么看结果
 

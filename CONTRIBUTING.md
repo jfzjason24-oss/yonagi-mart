@@ -1,5 +1,7 @@
 # 给雨夜便利店追加一次测试
 
+由 Agent 维护时，先读 [AGENTS.md](AGENTS.md) 选择工作流程。
+
 每个编号对应一次独立运行。模型和档位相同也可以重复测试。原来的链接和文件会保留。
 
 ## 测试前
@@ -20,17 +22,21 @@
 | `preview.png` | 可选。缺失时保留直接体验入口。 |
 | `prompt.txt` | 可选。提供时会与仓库原文核对，发现差异立即停止。 |
 
-下面用首轮数据说明 `run.json` 格式。请替换成新测试的真实值。
+将[空白模板](benchmark/run.example.json)复制到成品目录并命名为 `run.json`。下面的命令会创建被忽略的 `inbox/` 并复制模板。若已有同名记录文件，命令会停止以保留原内容。
 
-```json
-{
-  "model": "gpt-6.3-astra",
-  "effort": "persistent",
-  "runner": "Codex",
-  "date": "2026-12-14",
-  "duration_ms": 3532738
-}
+```sh
+node -e "const fs=require('node:fs');fs.mkdirSync('inbox',{recursive:true});fs.copyFileSync('benchmark/run.example.json','inbox/run.json',fs.constants.COPYFILE_EXCL)"
 ```
+
+| 字段 | 填写方式 |
+| --- | --- |
+| `model` | 测试工具记录的模型标识 |
+| `effort` | 该次运行实际使用的推理档位 |
+| `runner` | 运行工具或平台的名称 |
+| `date` | 该次测试日期，格式为 `YYYY-MM-DD` |
+| `duration_ms` | 整次任务的正整数毫秒数，未记录时保留 `null` |
+
+将成品另存为 `inbox/index.html`。填好前四个字段后，在仓库根目录执行以下命令。
 
 ```sh
 node tools/bench.mjs add ./inbox
