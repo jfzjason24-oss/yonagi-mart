@@ -18,6 +18,18 @@
       "preview": "preview.png",
       "sha256": "5f714004de074666dcbf2a9d2a9e0d603f400fb92e77cf7a087177778a1a35f9",
       "preview_sha256": "ec60b811886df79fd53f264353c26c325374bf18e9e5ba7e6a1c10a1cf63081e"
+    },
+    {
+      "id": "r002",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "runner": "Codex",
+      "date": "2026-12-14",
+      "duration_ms": 743526,
+      "scene": "runs/r002/index.html",
+      "preview": "runs/r002/preview.png",
+      "sha256": "8683d9b01e85dc1bc95d51e762342c6f2efdf4288aa22174bb7d45c906a54adf",
+      "preview_sha256": "7781f3ba8a6994d7c98ff1e9113deeeab2447b50e1e5e04601d18c3d335fe295"
     }
   ]
 }

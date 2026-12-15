@@ -12,8 +12,7 @@
 | 编号 | 模型标识 | 推理档位 | 环境 | 总耗时 | 测试日期 | 查看 |
 | --- | --- | --- | --- | ---: | --- | --- |
 | [R001](https://jfzjason24-oss.github.io/yonagi-mart/compare/#run=r001) | `gpt-6.3-astra` | `persistent` | Codex | 58 分 52.738 秒 | 2026-12-14 | [体验](https://jfzjason24-oss.github.io/yonagi-mart/) · [预览](preview.png) |
-
-当前只有一条实测记录。添加第二条后，对比页会自动显示两组作品。
+| [R002](https://jfzjason24-oss.github.io/yonagi-mart/compare/#run=r002) | `gpt-6.3-astra` | `high` | Codex | 12 分 23.526 秒 | 2026-12-14 | [体验](https://jfzjason24-oss.github.io/yonagi-mart/runs/r002/) · [预览](runs/r002/preview.png) |
 
 <details>
 <summary>展开完整测试提示词（原文 841 字符）</summary>
