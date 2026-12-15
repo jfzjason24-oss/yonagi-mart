@@ -13,6 +13,7 @@
 | --- | --- | --- | --- | ---: | --- | --- |
 | [R001](https://jfzjason24-oss.github.io/yonagi-mart/compare/#run=r001) | `gpt-6.3-astra` | `persistent` | Codex | 58 分 52.738 秒 | 2026-12-14 | [体验](https://jfzjason24-oss.github.io/yonagi-mart/) · [预览](preview.png) |
 | [R002](https://jfzjason24-oss.github.io/yonagi-mart/compare/#run=r002) | `gpt-6.3-astra` | `high` | Codex | 12 分 23.526 秒 | 2026-12-14 | [体验](https://jfzjason24-oss.github.io/yonagi-mart/runs/r002/) · [预览](runs/r002/preview.png) |
+| [R003](https://jfzjason24-oss.github.io/yonagi-mart/compare/#run=r003) | `deepseek-flash-1m` | `high` | Claude Code | 31 分 49.168 秒 | 2026-12-15 | [体验](https://jfzjason24-oss.github.io/yonagi-mart/runs/r003/) · [预览](runs/r003/preview.png) |
 
 <details>
 <summary>展开完整测试提示词（原文 841 字符）</summary>

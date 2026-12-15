@@ -30,6 +30,18 @@
       "preview": "runs/r002/preview.png",
       "sha256": "8683d9b01e85dc1bc95d51e762342c6f2efdf4288aa22174bb7d45c906a54adf",
       "preview_sha256": "7781f3ba8a6994d7c98ff1e9113deeeab2447b50e1e5e04601d18c3d335fe295"
+    },
+    {
+      "id": "r003",
+      "model": "deepseek-flash-1m",
+      "effort": "high",
+      "runner": "Claude Code",
+      "date": "2026-12-15",
+      "duration_ms": 1909168,
+      "scene": "runs/r003/index.html",
+      "preview": "runs/r003/preview.png",
+      "sha256": "227b72e2215ff1b5bbc13a70709d1c9161193e72ee6861481b195ba3b3c727cc",
+      "preview_sha256": "6daafe49e8c4467fe68e9aa1704276e276399ddf0694f0f1eea8763d18192d67"
     }
   ]
 }
